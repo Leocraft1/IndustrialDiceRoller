@@ -28,7 +28,7 @@ function roll(){
     var rolls = [];
     var success_count = 0;
     for(var i=0;i<quantity;i++){
-        rolls[i] = Math.round((Math.random()*type)+1);
+        rolls[i] = Math.round((Math.random()*type-1)+1);
         if(rolls[i]>=cd||rolls[i]==20){
             success_count++;
         }
@@ -37,10 +37,10 @@ function roll(){
     console.log("Rolls: "+rolls);
     console.log("Successes: "+success_count+" ["+success_perc+"%]");
 
-    renderResults(rolls, success_count, success_perc)
+    renderResults(rolls, success_count, success_perc, type)
 }
 
-function renderResults(rolls, success_count, success_perc){
+function renderResults(rolls, success_count, success_perc, type){
     resultsContainer.innerHTML = `<hr>
         Statistics: <br>
         Successes: ${success_count} - Success percentage: ${success_perc}% <br>
@@ -50,7 +50,7 @@ function renderResults(rolls, success_count, success_perc){
     const rollsP = document.createElement('p');
     rollsP.className = "rolls";
     for(var i=0;i<rolls.length;i++){
-        if(rolls[i]==20){
+        if(rolls[i]==type){
             rollsP.innerHTML += '<span class="green">' + rolls[i] + "</span>, ";
         }else
         if(rolls[i]==1){
