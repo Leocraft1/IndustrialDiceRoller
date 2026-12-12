@@ -6,9 +6,9 @@
 <body>
     <h1>Industrial Dice Roller</h1>
     <p>A totally normal dice roller.</p>
-    <p class="link" id="language-p" onclick="switchLanguage('it')">I'm english you MF</p>
+    <a href="../index.html">Wagliu' so italiano dell'italia!</a>
     <hr>
-    <p>BURGER:</p>
+    <p>Select dice type:</p>
     <select name="type" id="type-select" autocomplete="off">
         <option value="" default selected hidden></option>
         <option value="4">d4</option>
@@ -19,11 +19,13 @@
         <option value="20">d20</option>
         <option value="100">d100</option>
     </select>
-    <p>BURGER?</p>
+    <p>How many to throw?</p>
     <input type="text" name="quantity" id="quantity-input" autocomplete="off">
-    <p>PLEASE KEEP MEMES OUT OF #GENERAL:</p>
-    <input type="number" name="cd" id="cd-input" value="0" autocomplete="off"> <br>
-    <button id="roll-button">Lancia</button>
-    <script>alert('You fking mcdonald user, this page is not set up yet. Go goon on r34 dragons and come back later.');window.location.href="../";</script>
+    <p>DC:</p>
+    <input type="number" name="cd" id="cd-input" value="0" autocomplete="off">
+    <p>Critic success:</p>
+    <input type="checkbox" name="crit" id="crit-input" autocomplete="off"> <br>
+    <button id="roll-button" onclick="roll();">Throw</button>
+    <div id="results-container"></div>
     <script src="js/script.js"></script>
 </body>
